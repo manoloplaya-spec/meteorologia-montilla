@@ -14,12 +14,34 @@
             margin: 0;
             padding: 30px 15px;
         }
-        header {
-            background: #24577a;
-            color: white;
-            padding: 30px 15px;
-            border-radius: 12px;
-        }
+       header {
+    background: linear-gradient(135deg, #123B59, #2878A5);
+    color: white;
+    padding: 35px 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.marca {
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+header p {
+    color: #D8E9F5;
+}
+
+.ubicacion {
+    margin-top: 20px;
+    font-size: 14px;
+}
         h1 { margin-bottom: 10px; }
         .panel {
             background: white;
@@ -48,8 +70,10 @@
 <body>
 
 <header>
-    <h1>🌤️ Estación Meteorológica de Montilla</h1>
-    <p>Montilla · Córdoba · Andalucía · España</p>
+    <div class="marca">🌤️ METEOMONTILLA</div>
+    <h1>Estación Meteorológica de Montilla</h1>
+    <p>Observando el tiempo en Montilla, Córdoba</p>
+    <div class="ubicacion">📍 Montilla · Andalucía · España</div>
 </header>
 
 <div class="panel">
