@@ -50,20 +50,34 @@ header p {
             padding: 25px;
             border-radius: 12px;
         }
-        .dato {
-            display: inline-block;
-            margin: 15px;
-            font-size: 18px;
-        }
-        .valor {
-            display: block;
-            font-size: 27px;
-            color: #24577a;
-            margin-top: 8px;
-        }
-        footer {
-            margin-top: 30px;
-            color: #637786;
+        .datos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.dato {
+    background: #f0f6fa;
+    padding: 22px 12px;
+    border-radius: 12px;
+    font-size: 17px;
+    box-shadow: 0 2px 7px rgba(0,0,0,0.07);
+}
+
+.valor {
+    display: block;
+    font-size: 27px;
+    font-weight: bold;
+    color: #24577a;
+    margin-top: 12px;
+}
+
+@media (max-width: 500px) {
+    .datos-grid {
+        grid-template-columns: 1fr;
+    }
+}
         }
     </style>
 </head>
@@ -76,25 +90,29 @@ header p {
     <div class="ubicacion">📍 Montilla · Andalucía · España</div>
 </header>
 
-<div class="panel">
-    <h2>Bienvenidos a nuestra estación meteorológica</h2>
-    <p>Observación y seguimiento del tiempo atmosférico en Montilla.</p>
+<div class="datos-grid">
 
-    <div class="dato">🌡️ Temperatura
-        <span class="valor">En preparación</span>
+    <div class="dato">
+        🌡️ Temperatura
+        <span class="valor">-- °C</span>
     </div>
 
-    <div class="dato">💧 Humedad
-        <span class="valor">En preparación</span>
+    <div class="dato">
+        💧 Humedad
+        <span class="valor">-- %</span>
     </div>
 
-    <div class="dato">🌬️ Viento
-        <span class="valor">En preparación</span>
+    <div class="dato">
+        🌬️ Viento
+        <span class="valor">-- km/h</span>
     </div>
 
-    <div class="dato">🌧️ Lluvia
-        <span class="valor">En preparación</span>
+    <div class="dato">
+        🌧️ Lluvia
+        <span class="valor">-- mm</span>
     </div>
+
+</div>
 
     <p>Próximamente incorporaremos datos reales de nuestra estación.</p>
 </div>
