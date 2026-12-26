@@ -1,0 +1,19 @@
+{
+    "fecha_lectura": "2026-12-26 20:55:06",
+    "hora_local": "2026-12-26T20:55:06+01:00",
+    "temperatura": 13.9,
+    "humedad": 60.0,
+    "viento": 0.7,
+    "racha": 1.1,
+    "direccion": "NE",
+    "presion": 1029.8,
+    "lluvia": 0.0,
+    "radiacion": 0.0,
+    "uv": 0.0,
+    "punto_rocio": 6.3,
+    "sensacion_termica": 13.9,
+    "indice_calor": 13.9,
+    "sensor": "Cotech-367959",
+    "sensor_id": "174",
+    "tipo_datos_derivados": "Calculados en la Raspberry Pi"
+}
