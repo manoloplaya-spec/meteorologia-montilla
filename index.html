@@ -202,5 +202,55 @@ header p {
     <p>Proyecto meteorológico de Montilla</p>
 </footer>
 
+<script>
+async function actualizarMeteorologia() {
+    try {
+        const respuesta = await fetch(
+            './datos_actuales.json?t=' + Date.now()
+        );
+
+        if (!respuesta.ok) {
+            throw new Error('No se pudieron obtener los datos');
+        }
+
+        const datos = await respuesta.json();
+
+        function mostrar(id, valor, unidad) {
+            const elemento = document.getElementById(id);
+            if (elemento && valor !== null && valor !== undefined) {
+                elemento.textContent = valor + unidad;
+            }
+        }
+
+        mostrar('temperatura', datos.temperatura, ' °C');
+        mostrar('humedad', datos.humedad, ' %');
+        mostrar('viento', datos.viento, ' km/h');
+        mostrar('lluvia', datos.lluvia, ' mm');
+        mostrar('presion', datos.presion, ' hPa');
+        mostrar('direccion', datos.direccion, '');
+        mostrar('racha', datos.racha, ' km/h');
+        mostrar('radiacion', datos.radiacion, ' W/m²');
+        mostrar('uv', datos.uv, '');
+        mostrar('punto-rocio', datos.punto_rocio, ' °C');
+        mostrar('sensacion-termica', datos.sensacion_termica, ' °C');
+        mostrar('indice-calor', datos.indice_calor, ' °C');
+
+        const fecha = new Date(datos.hora_local);
+
+        document.getElementById('fecha-actualizacion').textContent =
+            fecha.toLocaleDateString('es-ES');
+
+        document.getElementById('hora-actualizacion').textContent =
+            fecha.toLocaleTimeString('es-ES');
+
+    } catch (error) {
+        console.error('Error al actualizar la meteorología:', error);
+    }
+}
+
+actualizarMeteorologia();
+setInterval(actualizarMeteorologia, 60000);
+</script>
+
 </body>
 </html>
