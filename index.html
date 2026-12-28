@@ -234,8 +234,56 @@ async function actualizarMeteorologia() {
         mostrar('punto-rocio', datos.punto_rocio, ' °C');
         mostrar('sensacion-termica', datos.sensacion_termica, ' °C');
         mostrar('indice-calor', datos.indice_calor, ' °C');
+        // ESTADÍSTICAS DIARIAS
+        const dia = datos.estadisticas_diarias;
 
-        const fecha = new Date(datos.hora_local);
+        if (dia) {
+            mostrar('temp-min-hoy', dia.Temperatura_min, ' °C');
+            mostrar('temp-max-hoy', dia.Temperatura_max, ' °C');
+
+            mostrar(
+                'humedad-hoy',
+                dia.Humedad_min + ' / ' + dia.Humedad_max,
+                ' %'
+            );
+
+            mostrar('viento-max-hoy', dia.Viento_medio_kmh_max, ' km/h');
+            mostrar('racha-max-hoy', dia.Racha_kmh_max, ' km/h');
+            mostrar('lluvia-hoy', dia.Lluvia_total_mm, ' mm');
+        }
+
+        // ESTADÍSTICAS MENSUALES
+        const mes = datos.estadisticas_mensuales;
+
+        if (mes) {
+            mostrar(
+                'temp-mes',
+                mes.Temperatura_min + ' / ' + mes.Temperatura_max,
+                ' °C'
+            );
+            mostrar('lluvia-mes', mes.Lluvia_total_mm, ' mm');
+        }
+
+        // ESTADÍSTICAS ANUALES
+        const anio = datos.estadisticas_anuales;
+
+        if (anio) {
+            mostrar(
+                'temp-anio',
+                anio.Temperatura_min + ' / ' + anio.Temperatura_max,
+                ' °C'
+            );
+            mostrar('lluvia-anio', anio.Lluvia_total_mm, ' mm');
+        }
+
+        // DÍAS CON ESTADÍSTICAS
+        if (mes && anio) {
+            document.getElementById('dias-estadisticas').textContent =
+                'Días registrados: ' + mes.Dias_registrados +
+                ' en el mes y ' + anio.Dias_registrados + ' en el año.';
+        }
+       
+         const fecha = new Date(datos.hora_local);
 
         document.getElementById('fecha-actualizacion').textContent =
             fecha.toLocaleDateString('es-ES');
