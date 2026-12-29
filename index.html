@@ -95,8 +95,8 @@ header p {
     🌡️ Temperatura
     <span class="valor" id="temperatura">-- °C</span>
     <small>
-        Mín: <span id="temp-min-hoy">--</span> °C |
-        Máx: <span id="temp-max-hoy">--</span> °C
+        Mín: <span class="valor" id="temp-min-resumen">-- °C</span>
+        Máx: <span class="valor" id="temp-max-resumen">-- °C</span>
     </small>
 </div>
 
@@ -303,7 +303,9 @@ async function actualizarMeteorologia() {
         if (dia) {
             mostrar('temp-min-hoy', dia.Temperatura_min, ' °C');
             mostrar('temp-max-hoy', dia.Temperatura_max, ' °C');
-
+            mostrar('temp-min-resumen', dia.Temperatura_min, ' °C');
+            mostrar('temp-max-resumen', dia.Temperatura_max, ' °C');
+           
             mostrar(
                 'humedad-hoy',
                 dia.Humedad_min + ' / ' + dia.Humedad_max,
