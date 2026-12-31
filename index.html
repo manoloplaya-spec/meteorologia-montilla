@@ -247,67 +247,6 @@ h1 {
 </div>
 
 </div>
-<div class="panel">
-
-    <h2>📊 Estadísticas meteorológicas</h2>
-
-    <h3>Resumen de hoy</h3>
-    <div class="datos-grid">
-        <div class="dato">
-            Temperatura mínima
-            <span class="valor" id="temp-min-resumen">-- °C</span>
-        </div>
-        <div class="dato">
-            Temperatura máxima
-            <span class="valor" id="temp-max-resumen">-- °C</span>
-        </div>
-        <div class="dato">
-            Humedad mínima / máxima
-            <span class="valor" id="humedad-hoy">-- / -- %</span>
-        </div>
-        <div class="dato">
-            Viento máximo
-            <span class="valor" id="viento-max-hoy">-- km/h</span>
-        </div>
-        <div class="dato">
-            Racha máxima
-            <span class="valor" id="racha-max-hoy">-- km/h</span>
-        </div>
-        <div class="dato">
-            Lluvia acumulada
-            <span class="valor" id="lluvia-hoy">-- mm</span>
-        </div>
-    </div>
-
-    <h3>Resumen mensual</h3>
-    <div class="datos-grid">
-        <div class="dato">
-            Temperatura mínima / máxima
-            <span class="valor" id="temp-mes">-- / -- °C</span>
-        </div>
-        <div class="dato">
-            Lluvia acumulada
-            <span class="valor" id="lluvia-mes">-- mm</span>
-        </div>
-    </div>
-
-    <h3>Resumen anual</h3>
-    <div class="datos-grid">
-        <div class="dato">
-            Temperatura mínima / máxima
-            <span class="valor" id="temp-anio">-- / -- °C</span>
-        </div>
-        <div class="dato">
-            Lluvia acumulada
-            <span class="valor" id="lluvia-anio">-- mm</span>
-        </div>
-    </div>
-
-    <p id="dias-estadisticas" style="text-align:center;">
-        Estadísticas calculadas con los registros disponibles.
-    </p>
-
-</div>
 
 <div class="panel">
 
@@ -438,12 +377,6 @@ async function actualizarMeteorologia() {
             mostrar('humedad-max-hoy', dia.Humedad_max, ' %');
             mostrar('humedad-min-hoy', dia.Humedad_min, ' %');
 
-            mostrar(
-                'humedad-hoy',
-                dia.Humedad_min + ' / ' + dia.Humedad_max,
-                ' %'
-            );
-
             mostrar('viento-max-hoy', dia.Viento_medio_kmh_max, ' km/h');
             mostrar('racha-max-hoy', dia.Racha_kmh_max, ' km/h');
             mostrar('lluvia-hoy', dia.Lluvia_total_mm, ' mm');
@@ -472,14 +405,6 @@ async function actualizarMeteorologia() {
         }
 
 
-        // DÍAS CON ESTADÍSTICAS
-const resumenDias = document.getElementById('dias-estadisticas');
-
-if (resumenDias && mes && anio) {
-    resumenDias.textContent =
-        'Días registrados: ' + mes.Dias_registrados +
-        ' en el mes y ' + anio.Dias_registrados + ' en el año.';
-}
        
          const fecha = new Date(datos.hora_local);
 
