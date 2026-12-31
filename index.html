@@ -204,8 +204,37 @@ h1 {
 </div>
 
 <div class="dato">
-    💧 Humedad
+    <div class="dato tarjeta-humedad">
+    <div class="titulo-dato">💧 Humedad</div>
+
     <span class="valor" id="humedad">-- %</span>
+
+    <table class="tabla-estadisticas">
+        <thead>
+            <tr>
+                <th></th>
+                <th>Máx.</th>
+                <th>Mín.</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Hoy</td>
+                <td id="humedad-max-hoy">--</td>
+                <td id="humedad-min-hoy">--</td>
+            </tr>
+            <tr>
+                <td>Mes</td>
+                <td id="humedad-max-mes">--</td>
+                <td id="humedad-min-mes">--</td>
+            </tr>
+            <tr>
+                <td>Año</td>
+                <td id="humedad-max-anio">--</td>
+                <td id="humedad-min-anio">--</td>
+            </tr>
+        </tbody>
+    </table>
 </div>
 
 <div class="dato">
@@ -227,11 +256,11 @@ h1 {
     <div class="datos-grid">
         <div class="dato">
             Temperatura mínima
-            <span class="valor" id="temp-min-hoy">-- °C</span>
+            <span class="valor" id="temp-min-resumen">-- °C</span>
         </div>
         <div class="dato">
             Temperatura máxima
-            <span class="valor" id="temp-max-hoy">-- °C</span>
+            <span class="valor" id="temp-max-resumen">-- °C</span>
         </div>
         <div class="dato">
             Humedad mínima / máxima
@@ -400,13 +429,16 @@ async function actualizarMeteorologia() {
         mostrar('punto-rocio', datos.punto_rocio, ' °C');
         mostrar('sensacion-termica', datos.sensacion_termica, ' °C');
         mostrar('indice-calor', datos.indice_calor, ' °C');
-        // ESTADÍSTICAS DIARIAS
+            // ESTADÍSTICAS DIARIAS
         const dia = datos.estadisticas_diarias;
 
         if (dia) {
             mostrar('temp-min-hoy', dia.Temperatura_min, ' °C');
             mostrar('temp-max-hoy', dia.Temperatura_max, ' °C');
-                       
+
+            mostrar('humedad-max-hoy', dia.Humedad_max, ' %');
+            mostrar('humedad-min-hoy', dia.Humedad_min, ' %');
+
             mostrar(
                 'humedad-hoy',
                 dia.Humedad_min + ' / ' + dia.Humedad_max,
@@ -418,24 +450,28 @@ async function actualizarMeteorologia() {
             mostrar('lluvia-hoy', dia.Lluvia_total_mm, ' mm');
         }
 
-        // ESTADÍSTICAS MENSUALES
+                // ESTADÍSTICAS MENSUALES
         const mes = datos.estadisticas_mensuales;
 
         if (mes) {
-        mostrar('temp-min-mes', mes.Temperatura_min, ' °C');
-        mostrar('temp-max-mes', mes.Temperatura_max, ' °C');  
-
+            mostrar('temp-min-mes', mes.Temperatura_min, ' °C');
+            mostrar('temp-max-mes', mes.Temperatura_max, ' °C');
+            mostrar('humedad-max-mes', mes.Humedad_max, ' %');
+            mostrar('humedad-min-mes', mes.Humedad_min, ' %');
             mostrar('lluvia-mes', mes.Lluvia_total_mm, ' mm');
         }
 
-        // ESTADÍSTICAS ANUALES
+               // ESTADÍSTICAS ANUALES
         const anio = datos.estadisticas_anuales;
 
         if (anio) {
-           mostrar('temp-min-anio', anio.Temperatura_min, ' °C');
-           mostrar('temp-max-anio', anio.Temperatura_max, ' °C');
+            mostrar('temp-min-anio', anio.Temperatura_min, ' °C');
+            mostrar('temp-max-anio', anio.Temperatura_max, ' °C');
+            mostrar('humedad-max-anio', anio.Humedad_max, ' %');
+            mostrar('humedad-min-anio', anio.Humedad_min, ' %');
             mostrar('lluvia-anio', anio.Lluvia_total_mm, ' mm');
         }
+
 
         // DÍAS CON ESTADÍSTICAS
 const resumenDias = document.getElementById('dias-estadisticas');
