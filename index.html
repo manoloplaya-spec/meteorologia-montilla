@@ -116,6 +116,46 @@ h1 {
         font-size: 24px;
     }
 }
+
+.tabla-estadisticas {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.tabla-estadisticas th,
+.tabla-estadisticas td {
+    padding: 10px 5px;
+    border-top: 1px solid #dce8ef;
+    text-align: center;
+}
+
+.tabla-estadisticas th {
+    color: #647d8e;
+    font-size: 14px;
+}
+
+.tabla-estadisticas td:first-child {
+    text-align: left;
+    font-weight: bold;
+}
+
+.tabla-estadisticas td:nth-child(2) {
+    color: #d65b50;
+    font-weight: bold;
+}
+
+.tabla-estadisticas td:nth-child(3) {
+    color: #2878a5;
+    font-weight: bold;
+}
+
+.titulo-dato {
+    font-weight: bold;
+    font-size: 18px;
+}
+
 </style>
 
 </head>
@@ -130,13 +170,37 @@ h1 {
 
 <div class="datos-grid">
 
-  <div class="dato">
-    🌡️ Temperatura
+  <div class="dato tarjeta-temperatura">
+    <div class="titulo-dato">🌡️ Temperatura</div>
+
     <span class="valor" id="temperatura">-- °C</span>
-    <small>
-        Mín: <span class="valor" id="temp-min-resumen">-- °C</span>
-        Máx: <span class="valor" id="temp-max-resumen">-- °C</span>
-    </small>
+
+    <table class="tabla-estadisticas">
+        <thead>
+            <tr>
+                <th></th>
+                <th>Máx.</th>
+                <th>Mín.</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Hoy</td>
+                <td id="temp-max-hoy">--</td>
+                <td id="temp-min-hoy">--</td>
+            </tr>
+            <tr>
+                <td>Mes</td>
+                <td id="temp-max-mes">--</td>
+                <td id="temp-min-mes">--</td>
+            </tr>
+            <tr>
+                <td>Año</td>
+                <td id="temp-max-anio">--</td>
+                <td id="temp-min-anio">--</td>
+            </tr>
+        </tbody>
+    </table>
 </div>
 
 <div class="dato">
@@ -342,9 +406,7 @@ async function actualizarMeteorologia() {
         if (dia) {
             mostrar('temp-min-hoy', dia.Temperatura_min, ' °C');
             mostrar('temp-max-hoy', dia.Temperatura_max, ' °C');
-            mostrar('temp-min-resumen', dia.Temperatura_min, ' °C');
-            mostrar('temp-max-resumen', dia.Temperatura_max, ' °C');
-           
+                       
             mostrar(
                 'humedad-hoy',
                 dia.Humedad_min + ' / ' + dia.Humedad_max,
@@ -360,11 +422,9 @@ async function actualizarMeteorologia() {
         const mes = datos.estadisticas_mensuales;
 
         if (mes) {
-            mostrar(
-                'temp-mes',
-                mes.Temperatura_min + ' / ' + mes.Temperatura_max,
-                ' °C'
-            );
+        mostrar('temp-min-mes', mes.Temperatura_min, ' °C');
+        mostrar('temp-max-mes', mes.Temperatura_max, ' °C');  
+
             mostrar('lluvia-mes', mes.Lluvia_total_mm, ' mm');
         }
 
@@ -372,11 +432,8 @@ async function actualizarMeteorologia() {
         const anio = datos.estadisticas_anuales;
 
         if (anio) {
-            mostrar(
-                'temp-anio',
-                anio.Temperatura_min + ' / ' + anio.Temperatura_max,
-                ' °C'
-            );
+           mostrar('temp-min-anio', anio.Temperatura_min, ' °C');
+           mostrar('temp-max-anio', anio.Temperatura_max, ' °C');
             mostrar('lluvia-anio', anio.Lluvia_total_mm, ' mm');
         }
 
