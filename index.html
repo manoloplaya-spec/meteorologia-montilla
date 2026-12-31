@@ -5,21 +5,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Estación Meteorológica de Montilla</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #edf4f8;
-            color: #263746;
-            text-align: center;
-            margin: 0;
-            padding: 30px 15px;
-        }
-       header {
+   
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #edf4f8;
+    color: #263746;
+    text-align: center;
+    margin: 0;
+    padding: 25px 20px;
+}
+
+header {
+    max-width: 1100px;
+    margin: 0 auto 25px;
     background: linear-gradient(135deg, #123B59, #2878A5);
     color: white;
     padding: 35px 15px;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.14);
 }
 
 .marca {
@@ -42,43 +50,74 @@ header p {
     margin-top: 20px;
     font-size: 14px;
 }
-        h1 { margin-bottom: 10px; }
-        .panel {
-            background: white;
-            max-width: 700px;
-            margin: 25px auto;
-            padding: 25px;
-            border-radius: 12px;
-        }
-        .datos-grid {
+
+h1 {
+    margin-bottom: 10px;
+}
+
+.panel {
+    background: white;
+    width: 100%;
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 28px;
+    border-radius: 15px;
+    box-shadow: 0 3px 14px rgba(31,70,95,0.08);
+}
+
+.datos-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 18px;
     margin-top: 25px;
 }
 
 .dato {
     background: #f0f6fa;
-    padding: 22px 12px;
+    padding: 24px 14px;
     border-radius: 12px;
-    font-size: 17px;
-    box-shadow: 0 2px 7px rgba(0,0,0,0.07);
+    font-size: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border: 1px solid #e1edf4;
 }
 
 .valor {
     display: block;
-    font-size: 27px;
+    font-size: 29px;
     font-weight: bold;
     color: #24577a;
-    margin-top: 12px;
+    margin-top: 14px;
 }
 
-@media (max-width: 500px) {
+@media (max-width: 600px) {
+    body {
+        padding: 12px 8px;
+    }
+
+    .panel {
+        padding: 18px 12px;
+    }
+
     .datos-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .dato {
+        padding: 17px 8px;
+        font-size: 14px;
+    }
+
+    .valor {
+        font-size: 23px;
+    }
+
+    header h1 {
+        font-size: 24px;
     }
 }
-    </style>
+</style>
+
 </head>
 <body>
 
